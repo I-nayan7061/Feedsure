@@ -130,6 +130,57 @@ Open your browser at `http://localhost:5173`.
 
 ---
 
+## 🚀 Deploying on Render
+
+This repository is pre-configured for seamless deployment on [Render](https://render.com). You can deploy using either of two methods:
+
+### Method 1: 1-Click Render Blueprint (Recommended — 100% Free)
+Render supports Infrastructure-as-Code via the included [`render.yaml`](render.yaml) file:
+1. Push your repository to GitHub.
+2. Log in to [Render Dashboard](https://dashboard.render.com).
+3. Click **New +** > **Blueprint**.
+4. Connect your `Feedsure` GitHub repository.
+5. Render will automatically detect `render.yaml` and provision:
+   - **`feedsure-backend`**: FastAPI Python Web Service (Free plan, auto health check at `/api/health`).
+   - **`feedsure-frontend`**: React + Vite Static Site (Free CDN hosting with SPA rewrite rules & automatic API linking).
+6. Click **Apply** to launch both services!
+
+---
+
+### Method 2: Single-Service All-in-One Deployment (Docker)
+If you prefer running both Frontend & Backend under a single domain and single Render Web Service:
+1. In Render Dashboard, click **New +** > **Web Service**.
+2. Connect your `Feedsure` repository.
+3. Select **Docker** as the runtime.
+4. Render will automatically build the multi-stage [`Dockerfile`](Dockerfile) (compiling Vite React UI and serving it directly via FastAPI with SPA client routing).
+5. Choose the **Free** instance plan and click **Create Web Service**.
+
+---
+
+### Method 3: Manual Deployment (Step-by-Step)
+
+#### 1. Backend Service:
+- **Type:** Web Service
+- **Root Directory:** `backend`
+- **Runtime:** `Python 3`
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- **Health Check Path:** `/api/health`
+
+#### 2. Frontend Static Site:
+- **Type:** Static Site
+- **Root Directory:** `frontend`
+- **Build Command:** `npm install && npm run build`
+- **Publish Directory:** `dist`
+- **Environment Variables:**
+  - `VITE_API_URL`: URL of your backend service (e.g. `https://feedsure-backend.onrender.com`)
+- **Rewrite Rules (Redirects/Rewrites tab):**
+  - Source: `/*`  
+  - Destination: `/index.html`  
+  - Action: `Rewrite`
+
+---
+
 ## 📜 Compliance & Evaluation Matrix
 
 For detailed alignment with **Smart India Hackathon (SIH) Problem Statement 26111**, refer to:

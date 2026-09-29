@@ -1,6 +1,20 @@
 import { TestRecord, BatchRecord, StorageUnit, AnalyticsSummary, FeedType, QualityStatus } from '../types';
 
-const API_BASE = 'http://127.0.0.1:8000/api';
+// Dynamic API base resolution:
+// 1. If VITE_API_URL is configured (e.g. Render Static Site pointing to Render Web Service)
+// 2. Otherwise relative '/api' (works with Vite dev proxy & unified production serving)
+const resolveApiBase = (): string => {
+  let url = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
+  if (url) {
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      url = `https://${url}`;
+    }
+    return `${url.replace(/\/$/, '')}/api`;
+  }
+  return '/api';
+};
+
+export const API_BASE = resolveApiBase();
 
 // Fallback seed tests if backend is unreachable
 export const FALLBACK_SEED_TESTS: TestRecord[] = [

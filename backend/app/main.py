@@ -1,5 +1,9 @@
+import os
+from pathlib import Path
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 from datetime import datetime
@@ -10,13 +14,26 @@ from app.models.schemas import (
 from app.ai.engine import FeedSureAIEngine
 from app.data.seed_data import SEED_TESTS, SEED_BATCHES, SEED_STORAGE_UNITS
 
+# Locate potential compiled frontend static directory
+POSSIBLE_DIST_PATHS = [
+    os.environ.get("FRONTEND_DIST"),
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "dist")),
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "dist")),
+    os.path.abspath("dist"),
+    os.path.abspath("static"),
+]
+FRONTEND_DIST = next(
+    (p for p in POSSIBLE_DIST_PATHS if p and os.path.exists(p) and os.path.exists(os.path.join(p, "index.html"))),
+    None
+)
+
 app = FastAPI(
     title="FeedSure AI — Smart Feed & Silage Testing API",
     description="SIH PS 26111: AI-Enabled Rapid Quality Assessment, Nutritional Prediction, Silage Fermentation Scoring, and Advisory Engine",
     version="1.0.0"
 )
 
-# Enable CORS for frontend development
+# Enable CORS for frontend development and Render static site
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -30,16 +47,24 @@ test_store: List[Dict[str, Any]] = list(SEED_TESTS)
 batch_store: List[Dict[str, Any]] = list(SEED_BATCHES)
 storage_store: List[Dict[str, Any]] = list(SEED_STORAGE_UNITS)
 
-@app.get("/")
-def root():
+@app.get("/api")
+def api_info():
     return {
-        "product": "FeedSure AI",
+        "product": "FeedSure AI API",
         "subtitle": "Smart Feed & Silage Quality Testing System",
         "sih_ps_id": "26111",
         "ministry": "Ministry of Fisheries, Animal Husbandry & Dairying",
         "status": "Operational",
         "docs": "/docs"
     }
+
+@app.get("/")
+def root():
+    if FRONTEND_DIST:
+        index_path = os.path.join(FRONTEND_DIST, "index.html")
+        if os.path.exists(index_path):
+            return FileResponse(index_path)
+    return api_info()
 
 @app.get("/api/health")
 def health_check():
@@ -205,3 +230,27 @@ def sync_offline_records(records: List[Dict[str, Any]]):
         "server_total": len(test_store),
         "timestamp": datetime.now().isoformat()
     }
+
+# --- STATIC FILES & SPA FALLBACK FOR PRODUCTION / RENDER ---
+
+if FRONTEND_DIST and os.path.exists(FRONTEND_DIST):
+    assets_dir = os.path.join(FRONTEND_DIST, "assets")
+    if os.path.exists(assets_dir):
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        if full_path.startswith("api") or full_path in ["docs", "redoc", "openapi.json"]:
+            raise HTTPException(status_code=404, detail="Not Found")
+        file_path = os.path.join(FRONTEND_DIST, full_path)
+        if full_path and os.path.isfile(file_path):
+            return FileResponse(file_path)
+        index_file = os.path.join(FRONTEND_DIST, "index.html")
+        if os.path.exists(index_file):
+            return FileResponse(index_file)
+        raise HTTPException(status_code=404, detail="Not Found")
+
+if __name__ == "__main__":
+    import uvicorn
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("app.main:app", host="0.0.0.0", port=port, reload=False)

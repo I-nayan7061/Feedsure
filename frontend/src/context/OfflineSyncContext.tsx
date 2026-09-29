@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { TestRecord } from '../types';
+import { API_BASE } from '../services/api';
 
 interface OfflineSyncContextType {
   isOnline: boolean;
@@ -68,7 +69,7 @@ export const OfflineSyncProvider: React.FC<{ children: React.ReactNode }> = ({ c
     setIsSyncing(true);
     try {
       // Post to backend sync endpoint
-      const res = await fetch('http://127.0.0.1:8000/api/sync', {
+      const res = await fetch(`${API_BASE}/sync`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(pendingSyncRecords)
