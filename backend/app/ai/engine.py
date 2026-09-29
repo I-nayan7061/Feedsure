@@ -115,12 +115,20 @@ class FeedSureAIEngine:
                 advisory_notes=silage_notes
             )
 
-        # Check physical/mash anomalies
-        if req.feed_type == FeedType.FEED_MASH and moisture >= 13.0:
-            aflatoxin_risk = RiskLevel.HIGH
-            aflatoxin_ppb = 22.0
-            statutory_warning = "Exceeds BIS/FSSAI statutory upper limit of 20 ppb Aflatoxin."
-            lab_confirm_needed = True
+        # Check physical/feed anomalies
+        if not is_silage and req.feed_type != FeedType.MINERAL_MIXTURE:
+            if moisture >= 14.0:
+                mould_risk = RiskLevel.HIGH
+                mould_desc = "High moisture creates rapid Aspergillus / Penicillium fungal bloom."
+                aflatoxin_risk = RiskLevel.HIGH
+                aflatoxin_ppb = 22.0
+                statutory_warning = "Moisture exceeds 14.0% (BIS IS:2052 limit: 11.0%). Severe Aflatoxin risk (>20 ppb)."
+                lab_confirm_needed = True
+            elif moisture >= 12.5:
+                mould_risk = RiskLevel.MEDIUM
+                mould_desc = "Elevated moisture exceeds safe storage limit (BIS < 11.0%)."
+                aflatoxin_risk = RiskLevel.MEDIUM
+                aflatoxin_ppb = 12.0
         elif req.feed_type == FeedType.MINERAL_MIXTURE and (sensor and sensor.moisture_pct and sensor.moisture_pct > 5.0):
             adulteration_detected = "Excess Salt Dilution"
             lab_confirm_needed = True
@@ -129,6 +137,9 @@ class FeedSureAIEngine:
         # 1. Nutrition Component (35% weight)
         if target_cp > 0:
             s_nutrition = min(100.0, max(0.0, (protein / target_cp) * 100.0))
+            # Penalize protein availability if silage has undergone clostridial degradation
+            if is_silage and silage_eval and silage_eval.flieg_score < 40:
+                s_nutrition = min(s_nutrition, max(25.0, s_nutrition * (silage_eval.flieg_score / 60.0)))
         else:
             s_nutrition = 90.0 if adulteration_detected == "None" else 20.0
 
@@ -149,14 +160,14 @@ class FeedSureAIEngine:
             elif 60.0 <= moisture < 65.0 or 70.0 < moisture <= 73.0:
                 s_moisture = 75.0
             else:
-                s_moisture = 40.0
+                s_moisture = 35.0
         else:
             if moisture <= 10.5:
                 s_moisture = 95.0
             elif moisture <= 12.0:
                 s_moisture = 75.0
             else:
-                s_moisture = 35.0
+                s_moisture = 30.0
 
         # 4. Storage & Fermentation Component (15% weight)
         if is_silage and silage_eval:
@@ -183,9 +194,11 @@ class FeedSureAIEngine:
         # Quality Status Categorization
         if s_safety <= 20.0 or aflatoxin_ppb >= 20.0 or urea_detected != "Not Detected":
             status = QualityStatus.UNSAFE
+        elif is_silage and (ph is not None and ph >= 5.0 or (silage_eval and silage_eval.flieg_score < 35)):
+            status = QualityStatus.POOR
         elif fqi >= 75:
             status = QualityStatus.GOOD
-        elif fqi >= 50:
+        elif fqi >= 55:
             status = QualityStatus.MODERATE
         else:
             status = QualityStatus.POOR

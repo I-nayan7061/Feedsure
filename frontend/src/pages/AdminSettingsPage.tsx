@@ -65,9 +65,9 @@ export const AdminSettingsPage: React.FC = () => {
             <div className="p-3 rounded-btn bg-canvas-bg border border-canvas-border flex justify-between items-center">
               <div>
                 <span className="font-bold text-content-primary block">{t('model_cv_vision')}</span>
-                <span className="text-content-secondary text-[11px]">YOLOv8-nano • Texture & Mould</span>
+                <span className="text-content-secondary text-[11px]">Visual Texture & Fungal Colony Screening</span>
               </div>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-status-goodBg text-status-good">
+              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-brand-light text-brand-dark">
                 {t('model_active_onnx')}
               </span>
             </div>
@@ -75,9 +75,9 @@ export const AdminSettingsPage: React.FC = () => {
             <div className="p-3 rounded-btn bg-canvas-bg border border-canvas-border flex justify-between items-center">
               <div>
                 <span className="font-bold text-content-primary block">{t('model_nir')}</span>
-                <span className="text-content-secondary text-[11px]">PLSR + Ridge Regression Ensemble</span>
+                <span className="text-content-secondary text-[11px]">Proposed: PLSR / Ridge • Current: Rule Baselines</span>
               </div>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-status-goodBg text-status-good">
+              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-brand-light text-brand-dark">
                 {t('model_active_nir')}
               </span>
             </div>
@@ -85,7 +85,7 @@ export const AdminSettingsPage: React.FC = () => {
             <div className="p-3 rounded-btn bg-canvas-bg border border-canvas-border flex justify-between items-center">
               <div>
                 <span className="font-bold text-content-primary block">{t('model_silage_matrix')}</span>
-                <span className="text-content-secondary text-[11px]">Flieg Index Algorithm v2.1</span>
+                <span className="text-content-secondary text-[11px]">Deterministic Flieg Fermentation Standard (1952)</span>
               </div>
               <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-status-goodBg text-status-good">
                 {t('model_calibrated')}
@@ -187,38 +187,38 @@ export const AdminSettingsPage: React.FC = () => {
             <tbody className="divide-y divide-canvas-border">
               <tr className="hover:bg-canvas-bg/50">
                 <td className="py-2.5 px-3 font-bold text-content-primary">NIR Protein & Moisture Prediction</td>
-                <td className="py-2.5 px-3 text-content-secondary">PLSR + Ridge Regression Ensemble</td>
-                <td className="py-2.5 px-3 font-mono text-brand-primary font-bold">MAE: 0.48% • R²: 0.941 • RMSE: 0.62%</td>
-                <td className="py-2.5 px-3 text-content-secondary">BIS IS:2052 Kjeldahl + Oven Reference</td>
+                <td className="py-2.5 px-3 text-content-secondary">PLSR + Ridge Ensemble (Proposed Architecture)</td>
+                <td className="py-2.5 px-3 font-mono text-amber-700 font-bold">Benchmark Pending Validation (Target: MAE &lt; 0.8%)</td>
+                <td className="py-2.5 px-3 text-content-secondary">Requires 500+ Scans with Wet-Lab Kjeldahl/Oven Parity</td>
                 <td className="py-2.5 px-3 text-right">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-status-goodBg text-status-good">Calibrated</span>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">Pending Dataset</span>
                 </td>
               </tr>
               <tr className="hover:bg-canvas-bg/50">
                 <td className="py-2.5 px-3 font-bold text-content-primary">Urea Adulteration Spot Classifier</td>
-                <td className="py-2.5 px-3 text-content-secondary">Colorimetric HSV Delta + Decision Tree</td>
-                <td className="py-2.5 px-3 font-mono text-brand-primary font-bold">Acc: 96.2% • Prec: 95.0% • F1: 0.962</td>
-                <td className="py-2.5 px-3 text-content-secondary">120 Lab Titration & DMAB Strips</td>
+                <td className="py-2.5 px-3 text-content-secondary">Colorimetric Delta (DMAB / Urease Strip)</td>
+                <td className="py-2.5 px-3 font-mono text-amber-700 font-bold">Screening Indication (Benchmark Pending Lab Validation)</td>
+                <td className="py-2.5 px-3 text-content-secondary">Standard Color Reaction Matrix (Titration Verified)</td>
                 <td className="py-2.5 px-3 text-right">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-status-goodBg text-status-good">Calibrated</span>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">Prototype Screening</span>
                 </td>
               </tr>
               <tr className="hover:bg-canvas-bg/50">
                 <td className="py-2.5 px-3 font-bold text-content-primary">Silage Quality Scoring (Flieg)</td>
-                <td className="py-2.5 px-3 text-content-secondary">Deterministic Flieg Equation (pH & DM)</td>
-                <td className="py-2.5 px-3 font-mono text-brand-primary font-bold">100% Deterministic Parity (R² = 1.0)</td>
-                <td className="py-2.5 px-3 text-content-secondary">German DLG Silage Classification Scale</td>
+                <td className="py-2.5 px-3 text-content-secondary">Deterministic Flieg Equation (pH &amp; Dry Matter)</td>
+                <td className="py-2.5 px-3 font-mono text-brand-primary font-bold">100% Deterministic Parity (Mathematical Flieg Formula)</td>
+                <td className="py-2.5 px-3 text-content-secondary">DLG &amp; German Silage Standard (Flieg, 1952)</td>
                 <td className="py-2.5 px-3 text-right">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-status-goodBg text-status-good">Verified</span>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-status-goodBg text-status-good">Verified Algorithm</span>
                 </td>
               </tr>
               <tr className="hover:bg-canvas-bg/50">
                 <td className="py-2.5 px-3 font-bold text-content-primary">FeedSure Quality Index (FQI)</td>
                 <td className="py-2.5 px-3 text-content-secondary">0.35·S_N + 0.35·S_S + 0.15·S_M + 0.15·S_F</td>
-                <td className="py-2.5 px-3 font-mono text-brand-primary font-bold">Pearson r = 0.92 vs. ICAR Standard</td>
-                <td className="py-2.5 px-3 text-content-secondary">Empirical Field Payout Matrix</td>
+                <td className="py-2.5 px-3 font-mono text-brand-primary font-bold">Prototype Composite Quality Index (Deterministic)</td>
+                <td className="py-2.5 px-3 text-content-secondary">Multi-Attribute Utility Heuristic (Illustrative Weights)</td>
                 <td className="py-2.5 px-3 text-right">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-status-goodBg text-status-good">Verified</span>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-status-goodBg text-status-good">Prototype Index</span>
                 </td>
               </tr>
             </tbody>

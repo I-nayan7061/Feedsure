@@ -135,8 +135,8 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     moderate_quality_badge: "🟡 Moderate Quality",
     poor_quality_badge: "🟠 Poor Quality",
     unsafe_quality_badge: "🔴 Unsafe / Toxic",
-    model_confidence: "Model Confidence",
-    ensemble_agreement: "Ensemble Agreement",
+    model_confidence: "Demo Consistency Index",
+    ensemble_agreement: "Rule Baseline Consistency",
     silage_fermentation: "Silage Fermentation (Flieg Index)",
     flieg_score_label: "Score",
     core_ph_label: "Core pH",
@@ -243,8 +243,8 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     force_sync_btn: "Force Synchronization Now",
 
     // Demo Role Switcher Modal
-    demo_role_title: "Demo Persona & Role Switcher",
-    demo_role_sub: "Select a stakeholder role to explore the tailored user interface and specialized permissions.",
+    demo_role_title: "Prototype Role Demonstration",
+    demo_role_sub: "Simulation of stakeholder views (Farmer, Vet, Coop, Authority, Supplier, Tech, Admin). Note: Production requires OAuth2 / Jan Samarth authentication.",
     role_done_btn: "Done",
 
     // Presets & Interactive Buttons
@@ -297,9 +297,9 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     model_cv_vision: "CV Vision Screening",
     model_nir: "NIR Spectral Calibration",
     model_silage_matrix: "Silage Fermentation Matrix",
-    model_active_onnx: "Active (ONNX Edge)",
-    model_active_nir: "Active (R² = 0.94)",
-    model_calibrated: "Calibrated (pH/DM)",
+    model_active_onnx: "Active (Prototype Screening)",
+    model_active_nir: "Calibrated Baseline Rules",
+    model_calibrated: "Verified (Deterministic Standard)",
     deployed_models_sub: "Deployed on-device & cloud models",
     standards_config_sub: "Configurable standards for quality alerts",
     standard_protein_hint: "Standard: 20.0% (BIS Type II)",
@@ -454,8 +454,8 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     moderate_quality_badge: "🟡 मध्यम दर्जा",
     poor_quality_badge: "🟠 निकृष्ट दर्जा",
     unsafe_quality_badge: "🔴 अत्यंत धोकादायक",
-    model_confidence: "मॉडेल अचूकता विश्वास",
-    ensemble_agreement: "एआय मॉडेल सहमती",
+    model_confidence: "प्रात्यक्षिक सुसंगतता निर्देशांक",
+    ensemble_agreement: "प्रोटोटाइप नियम सहमती",
     silage_fermentation: "सायलेज किण्वन (फ्लिग इंडेक्स)",
     flieg_score_label: "गुण",
     core_ph_label: "आतील सामू (pH)",
@@ -562,8 +562,8 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     force_sync_btn: "आत्ताच सिंक करा",
 
     // Demo Role Switcher Modal
-    demo_role_title: "प्रायोगिक भूमिका निवड (डेमो मोड)",
-    demo_role_sub: "विविध घटकांसाठी तयार केलेली विशेष दृश्ये पाहण्यासाठी खालील भूमिका निवडा.",
+    demo_role_title: "प्रोटोटाइप भूमिका प्रात्यक्षिक",
+    demo_role_sub: "विविध भागधारकांच्या दृश्यांचे प्रात्यक्षिक (शेतकरी, पशुवैद्यक, संघ, इत्यादी). उत्पादन स्तरासाठी अधिकृत लॉग-इन आवश्यक आहे.",
     role_done_btn: "पूर्ण",
 
     // Presets & Interactive Buttons
@@ -616,9 +616,9 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     model_cv_vision: "कॉम्प्युटर व्हिजन तपासणी",
     model_nir: "एनआयआर स्पेक्ट्रल कॅलिब्रेशन",
     model_silage_matrix: "सायलेज किण्वन मॅट्रिक्स",
-    model_active_onnx: "सक्रिय (ऑनिक्स एज)",
-    model_active_nir: "सक्रिय (R² = ०.९४)",
-    model_calibrated: "कॅलिब्रेटेड (pH/DM)",
+    model_active_onnx: "सक्रिय (प्रोटोटाइप तपासणी)",
+    model_active_nir: "कॅलिब्रेटेड नियम प्रणाली",
+    model_calibrated: "प्रमाणित (नियम पद्धत)",
     deployed_models_sub: "डिव्हाइस आणि क्लाउडवरील सक्रिय मॉडेल्स",
     standards_config_sub: "गुणवत्ता सूचनांसाठी नियम मानके",
     standard_protein_hint: "मानक: २०.०% (BIS प्रकार २)",
@@ -773,8 +773,8 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     moderate_quality_badge: "🟡 मध्यम गुणवत्ता",
     poor_quality_badge: "🟠 खराब गुणवत्ता",
     unsafe_quality_badge: "🔴 अत्यधिक खतरनाक",
-    model_confidence: "मॉडल विश्वसनीयता",
-    ensemble_agreement: "एआई मॉडल सहमति",
+    model_confidence: "प्रोटोटाइप विश्वास सूचकांक",
+    ensemble_agreement: "नियम सुसंगतता स्कोर",
     silage_fermentation: "साइलेज किण्वन (फ्लीग इंडेक्स)",
     flieg_score_label: "अंक",
     core_ph_label: "कोर pH",
@@ -881,8 +881,8 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     force_sync_btn: "अभी सिंक करें",
 
     // Demo Role Switcher Modal
-    demo_role_title: "डेमो भूमिका चयनकर्ता",
-    demo_role_sub: "विभिन्न हितधारकों के लिए अनुकूलित यूजर इंटरफेस देखने के लिए भूमिका चुनें।",
+    demo_role_title: "प्रोटोटाइप भूमिका प्रदर्शन",
+    demo_role_sub: "विभिन्न हितधारक दृश्यों का प्रदर्शन (किसान, पशुचिकित्सक, डेयरी संघ, आदि)। वास्तविक उपयोग के लिए सुरक्षित लॉगिन आवश्यक होगा।",
     role_done_btn: "संपन्न",
 
     // Presets & Interactive Buttons
@@ -935,9 +935,9 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     model_cv_vision: "कंप्यूटर विजन परीक्षण",
     model_nir: "एनआईआर स्पेक्ट्रल कैलिब्रेशन",
     model_silage_matrix: "साइलेज किण्वन मैट्रिक्स",
-    model_active_onnx: "सक्रिय (ONNX एज)",
-    model_active_nir: "सक्रिय (R² = ०.९४)",
-    model_calibrated: "कैलिब्रेटेड (pH/DM)",
+    model_active_onnx: "सक्रिय (प्रोटोटाइप जांच)",
+    model_active_nir: "कैलिब्रेटेड नियम प्रणाली",
+    model_calibrated: "प्रमाणित (नियम मानक)",
     deployed_models_sub: "डिवाइस एवं क्लाउड पर सक्रिय मॉडल",
     standards_config_sub: "गुणवत्ता चेतावनियों के लिए विन्यास मानक",
     standard_protein_hint: "मानक: २०.०% (BIS टाइप २)",

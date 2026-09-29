@@ -24,7 +24,7 @@ export const BatchPassportPage: React.FC<BatchPassportPageProps> = ({ batches, i
     }
   }, [initialBatchId]);
 
-  const currentBatch = batches.find(b => b.batch_id === selectedBatchId) || batches[0];
+  const currentBatch = batches.find(b => b.batch_id.toLowerCase() === selectedBatchId.toLowerCase());
 
   const handleSimulateScan = () => {
     if (scanInput.trim()) {
@@ -32,7 +32,7 @@ export const BatchPassportPage: React.FC<BatchPassportPageProps> = ({ batches, i
       if (found) {
         setSelectedBatchId(found.batch_id);
       } else {
-        alert(`${t('batch_not_found_msg')} "${scanInput}".`);
+        setSelectedBatchId(scanInput.trim());
       }
     }
   };
@@ -85,7 +85,25 @@ export const BatchPassportPage: React.FC<BatchPassportPageProps> = ({ batches, i
       </div>
 
       {/* Main Passport Card */}
-      {currentBatch && (
+      {!currentBatch ? (
+        <div className="bg-white p-8 rounded-card-lg border border-canvas-border shadow-subtle text-center space-y-4">
+          <div className="w-12 h-12 rounded-full bg-status-warningBg mx-auto flex items-center justify-center text-status-warning">
+            <AlertTriangle className="w-6 h-6" />
+          </div>
+          <div>
+            <h3 className="text-base font-bold text-content-primary">Unregistered / Unknown Batch: "{selectedBatchId}"</h3>
+            <p className="text-xs text-content-secondary mt-1 max-w-md mx-auto">
+              This batch ID was not found in the verified registry. It may represent an uncertified batch or an invalid QR link.
+            </p>
+          </div>
+          <button
+            onClick={() => setSelectedBatchId(batches[0]?.batch_id ?? 'BAT-MH-2026-001')}
+            className="px-4 py-2 rounded-btn bg-brand-primary text-white text-xs font-bold hover:bg-brand-dark transition"
+          >
+            View Verified Batches
+          </button>
+        </div>
+      ) : (
         <div className="bg-white rounded-card-lg border border-canvas-border shadow-elevated overflow-hidden">
           {/* Passport Top Banner */}
           <div className={`p-6 text-white ${
